@@ -50,8 +50,8 @@ class Settings(BaseSettings):
     llm_judge_provider: ProviderKind = "ollama"
     llm_judge_model: str = "gemma4:e4b-it-qat"
     embedding_provider: ProviderKind = "ollama"
-    embedding_model: str = "bge-m3"
-    embedding_dimensions: int = 1024
+    embedding_model: str = "nomic-embed-text"
+    embedding_dimensions: int = 768
     # USD per 1M tokens: {"gpt-4o-mini": {"input": 0.15, "output": 0.6}}; local models cost 0.
     llm_pricing: Annotated[dict[str, dict[str, float]], NoDecode] = Field(default_factory=dict)
 

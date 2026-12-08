@@ -188,6 +188,11 @@ async def _dispatch(
         raise InvalidToolCallError(f"Неизвестный инструмент {call.name!r}.")
 
     merged = apply_hints(arguments, hints)
+    # Small local models sometimes emit empty strings for optional filters
+    # (for example, city=""). Treat them as omitted rather than invalid values.
+    for field in ("city", "complex_name"):
+        if isinstance(merged.get(field), str) and not merged[field].strip():
+            merged.pop(field)
     profile_used: list[str] = []
     if use_profile:
         merged, profile_used = apply_profile(merged, state.get("profile") or {})

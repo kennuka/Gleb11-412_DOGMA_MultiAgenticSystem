@@ -16,6 +16,10 @@ services:
       <<: *host-ollama
     extra_hosts: ["host.docker.internal:host-gateway"]
   ollama-init:
+    # Models are installed in the host Ollama. Do not pull them from registry.ollama.ai.
+    # The successful no-op lets worker start after host Ollama has been configured.
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["echo 'Using models from host Ollama at host.docker.internal:11434'"]
     environment:
       OLLAMA_HOST: http://host.docker.internal:11434
     extra_hosts: ["host.docker.internal:host-gateway"]
