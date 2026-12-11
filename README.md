@@ -50,7 +50,7 @@ docker compose up --build
 
 | Сервис | Адрес |
 |---|---|
-| Веб-интерфейс | http://localhost:8080 |
+| Веб-интерфейс | http://localhost:8081 |
 | API + Swagger | http://localhost:8000/docs |
 | Grafana (admin / admin) | http://localhost:3000 → папка «DOGMA Agents» |
 | Phoenix (траектории LLM) | http://localhost:6006 |
